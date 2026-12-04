@@ -1,253 +1,397 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serena Design — Mobilier d'exception</title>
+<meta name="description" content="Serena Design crée des meubles raffinés pour la chambre, les tables, l'entrée et bien plus : poufs, chaises, coiffeuses, meubles d'entrée. Devis sur WhatsApp, livraison et installation.">
+<meta name="theme-color" content="#17120E">
+<meta property="og:title" content="Serena Design — Mobilier d'exception">
+<meta property="og:description" content="Des meubles raffinés, fabriqués à l'atelier avec des matériaux nobles.">
+<meta property="og:image" content="images/banc-signature.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
 <style>
   :root{
     --noir: #17120E;
+    --noir-2: #211a14;
     --ivoire: #F3ECDC;
+    --ivoire-clair: #FAF6EC;
     --ivoire-panel: #EAE0C9;
     --encre: #241C14;
     --text-soft: #7A6C54;
     --text-soft-dark: #BBAE93;
     --or: #C7A662;
+    --or-clair: #DCC48E;
     --or-profond: #97783F;
     --line: #DCD0B4;
-    --line-dark: rgba(199,166,98,0.28);
+    --line-dark: rgba(199,166,98,0.26);
     --radius: 1px;
-    --font-display: 'Cormorant Garamond', serif;
-    --font-body: 'Jost', sans-serif;
+    --shadow: 0 18px 40px -22px rgba(23,18,14,.45);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', Arial, sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ivoire); }
   #serena-root {
-    overflow-x: hidden;
-    background: var(--ivoire);
-    color: var(--encre);
-    font-family: var(--font-body);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
+    overflow-x: hidden; background: var(--ivoire); color: var(--encre);
+    font-family: var(--font-body); font-weight: 400; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; min-height: 100vh;
   }
-  #serena-root h1, #serena-root h2, #serena-root h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: 0; }
+  #serena-root h1, #serena-root h2, #serena-root h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: 0; line-height: 1.12; }
+  #serena-root h2 em, #serena-root h1 em, #serena-root h3 em { font-style: italic; font-weight: 500; color: var(--or-profond); }
   #serena-root p { margin: 0; }
   #serena-root a { color: inherit; }
-  #serena-root .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  #serena-root .label-caps { font-family: var(--font-body); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 500; color: var(--or-profond); }
+  #serena-root button { font-family: var(--font-body); }
+  #serena-root ::selection { background: var(--or); color: var(--noir); }
+  #serena-root .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+  #serena-root .label-caps { font-family: var(--font-body); text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 500; color: var(--or-profond); }
   #serena-root .label-caps.on-dark { color: var(--or); }
   #serena-root img.brand-mark { display:block; object-fit: contain; }
+  #serena-root section[id] { scroll-margin-top: 76px; }
+  #serena-root .sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+  #serena-root .sec-head h2 { font-size: clamp(32px, 4vw, 48px); margin-top: 10px; }
+  #serena-root .sec-head .lead { max-width: 42ch; color: var(--text-soft); font-size: 15px; }
+  #serena-root .eyebrow { display:flex; align-items:center; gap:10px; }
+  #serena-root .eyebrow .dash { width: 26px; height: 1px; background: var(--or); }
+  #serena-root .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  #serena-root .reveal.in { opacity: 1; transform: none; }
+
+  /* top bar */
+  #serena-root .topbar { background: var(--noir); color: var(--or); text-align:center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; padding: 9px 14px; border-bottom: 1px solid var(--line-dark); }
 
   /* header */
-  #serena-root header.site-head {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(243,236,220,0.92); backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-  }
-  #serena-root .head-row { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
-  #serena-root .logo { display:flex; align-items:center; gap: 12px; font-family: var(--font-display); font-size: 21px; letter-spacing: .01em; }
+  #serena-root header.site-head { position: sticky; top: 0; z-index: 40; background: rgba(243,236,220,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s ease, box-shadow .3s ease; }
+  #serena-root header.site-head.scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px -18px rgba(23,18,14,.4); }
+  #serena-root .head-row { display:flex; align-items:center; justify-content:space-between; gap: 20px; padding: 14px 0; }
+  #serena-root .logo { display:flex; align-items:center; gap: 12px; font-family: var(--font-display); font-size: 23px; letter-spacing: .01em; text-decoration: none; }
   #serena-root .logo em { font-style: italic; color: var(--or-profond); font-weight: 500; }
-  #serena-root nav.main-nav { display:flex; gap: 30px; }
-  #serena-root nav.main-nav button {
-    background: none; border: none; cursor: pointer; font-family: var(--font-body);
-    font-size: 13px; letter-spacing: .04em; color: var(--encre); padding: 4px 0; border-bottom: 1px solid transparent;
-  }
-  #serena-root nav.main-nav button:hover, #serena-root nav.main-nav button.active { border-bottom-color: var(--or); color: var(--or-profond); }
+  #serena-root nav.main-nav { display:flex; gap: 32px; }
+  #serena-root nav.main-nav button { background: none; border: none; cursor: pointer; font-size: 13px; letter-spacing: .06em; color: var(--encre); padding: 6px 0; position: relative; }
+  #serena-root nav.main-nav button::after { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background: var(--or); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  #serena-root nav.main-nav button:hover { color: var(--or-profond); }
+  #serena-root nav.main-nav button:hover::after { transform: scaleX(1); }
   #serena-root nav.main-nav button:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+  #serena-root .head-actions { display:flex; align-items:center; gap: 10px; }
+  #serena-root .burger { display:none; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; cursor: pointer; align-items:center; justify-content:center; flex-direction: column; gap: 5px; }
+  #serena-root .burger span { display:block; width: 18px; height: 1.5px; background: var(--encre); }
+
+  /* mobile menu */
+  #serena-root .mobile-menu { position: fixed; inset: 0; z-index: 90; background: var(--noir); color: var(--ivoire); display:flex; flex-direction:column; padding: 22px 28px 36px; animation: fadeIn .25s ease both; }
+  #serena-root .mobile-menu .mm-top { display:flex; justify-content:space-between; align-items:center; }
+  #serena-root .mobile-menu .mm-close { width: 42px; height: 42px; border: 1px solid var(--line-dark); background: transparent; color: var(--ivoire); font-size: 22px; cursor:pointer; }
+  #serena-root .mobile-menu nav { display:flex; flex-direction:column; gap: 6px; margin-top: 48px; }
+  #serena-root .mobile-menu nav button { background:none; border:0; border-bottom: 1px solid var(--line-dark); color: var(--ivoire); text-align:left; font-family: var(--font-display); font-size: 32px; padding: 12px 0; cursor:pointer; }
+  #serena-root .mobile-menu nav button em { color: var(--or); font-size: 15px; font-family: var(--font-body); font-style: normal; letter-spacing: .14em; margin-right: 14px; }
+  #serena-root .mobile-menu .mm-foot { margin-top: auto; display:flex; flex-direction:column; gap: 14px; }
 
   /* buttons */
   #serena-root .btn {
-    display:inline-flex; align-items:center; gap:8px; padding: 13px 24px; border-radius: var(--radius);
-    font-size: 13px; letter-spacing:.04em; font-family: var(--font-body); font-weight: 500; cursor:pointer;
-    border: 1px solid var(--encre); text-decoration:none; transition: all .18s ease; background: var(--encre); color: var(--ivoire);
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; padding: 14px 26px; border-radius: var(--radius);
+    font-size: 12.5px; letter-spacing:.1em; text-transform: uppercase; font-weight: 500; cursor:pointer;
+    border: 1px solid var(--encre); text-decoration:none; transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease; background: var(--encre); color: var(--ivoire);
   }
-  #serena-root .btn:hover { background: var(--or-profond); border-color: var(--or-profond); transform: translateY(-1px); }
+  #serena-root .btn:hover { background: var(--or-profond); border-color: var(--or-profond); }
   #serena-root .btn:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+  #serena-root .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  #serena-root .btn-sm { padding: 10px 18px; font-size: 11.5px; }
   #serena-root .btn-ghost { background: transparent; color: var(--encre); border-color: var(--line); }
   #serena-root .btn-ghost:hover { background: var(--ivoire-panel); border-color: var(--encre); }
-  #serena-root .btn.on-dark { background: var(--ivoire); color: var(--encre); border-color: var(--ivoire); }
-  #serena-root .btn.on-dark:hover { background: var(--or); border-color: var(--or); }
-  #serena-root .btn-ghost.on-dark { background: transparent; color: var(--ivoire); border-color: var(--or); }
-  #serena-root .btn-ghost.on-dark:hover { background: rgba(199,166,98,0.14); }
+  #serena-root .btn.on-dark { background: var(--or); color: var(--noir); border-color: var(--or); }
+  #serena-root .btn.on-dark:hover { background: var(--ivoire); border-color: var(--ivoire); }
+  #serena-root .btn-ghost.on-dark { background: transparent; color: var(--ivoire); border-color: var(--line-dark); }
+  #serena-root .btn-ghost.on-dark:hover { border-color: var(--or); background: rgba(199,166,98,0.1); }
+  #serena-root .link-arrow { background:none; border:0; padding:0 0 3px; border-bottom: 1px solid var(--or); cursor:pointer; font-size: 12.5px; letter-spacing:.12em; text-transform: uppercase; color: var(--encre); text-decoration:none; }
+  #serena-root .link-arrow:hover { color: var(--or-profond); }
 
   /* hero */
-  #serena-root .hero { position: relative; overflow: hidden; background: var(--noir); padding: 100px 0 92px; text-align:center; }
-  #serena-root .hero-mark-watermark { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); opacity:.07; pointer-events:none; z-index:0; filter: brightness(0) invert(1); }
-  #serena-root .hero-mark-watermark img { width: 620px; }
+  #serena-root .hero { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #2a2119 0%, var(--noir) 62%); padding: 96px 0 0; text-align:center; }
+  #serena-root .hero-mark-watermark { position:absolute; top:42%; left:50%; transform:translate(-50%,-50%); opacity:.05; pointer-events:none; z-index:0; filter: brightness(0) invert(1); }
+  #serena-root .hero-mark-watermark img { width: 640px; }
   #serena-root .hero-inner { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; }
-  #serena-root .hero-mark-small { margin-bottom: 20px; animation: fadeUp .8s ease both; filter: brightness(0) invert(1); }
-  #serena-root .hero .eyebrow { display:flex; align-items:center; gap:10px; margin-bottom: 22px; animation: fadeUp .8s ease .15s both; }
-  #serena-root .hero .eyebrow .dash { width: 26px; height: 1px; background: var(--or); }
-  #serena-root .hero h1 { font-size: clamp(34px, 5.2vw, 58px); line-height: 1.12; max-width: 15ch; color: var(--ivoire); animation: fadeUp .9s ease .3s both; }
-  #serena-root .hero h1 em { font-style: italic; color: var(--or); font-weight: 500; }
-  #serena-root .hero .sub { margin-top: 22px; font-size: 16.5px; color: var(--text-soft-dark); max-width: 46ch; animation: fadeUp .9s ease .45s both; }
-  #serena-root .hero-cta { display:flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; justify-content:center; animation: fadeUp .9s ease .6s both; }
+  #serena-root .hero-mark-small { margin-bottom: 22px; animation: fadeUp .8s ease both; filter: brightness(0) invert(1); }
+  #serena-root .hero .eyebrow { margin-bottom: 22px; animation: fadeUp .8s ease .15s both; }
+  #serena-root .hero h1 { font-size: clamp(40px, 6.2vw, 76px); line-height: 1.04; max-width: 14ch; color: var(--ivoire); animation: fadeUp .9s ease .3s both; }
+  #serena-root .hero h1 em { color: var(--or); }
+  #serena-root .hero .sub { margin-top: 24px; font-size: 17px; font-weight: 300; color: var(--text-soft-dark); max-width: 48ch; animation: fadeUp .9s ease .45s both; }
+  #serena-root .hero-cta { display:flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; justify-content:center; animation: fadeUp .9s ease .6s both; }
+  #serena-root .hero-gallery { position: relative; z-index: 1; display:grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 18px; align-items: end; margin-top: 64px; animation: fadeUp 1s ease .75s both; }
+  #serena-root .hero-gallery figure { margin:0; position:relative; overflow:hidden; background: var(--noir-2); }
+  #serena-root .hero-gallery figure:nth-child(1), #serena-root .hero-gallery figure:nth-child(3) { aspect-ratio: 4/5; }
+  #serena-root .hero-gallery figure:nth-child(2) { aspect-ratio: 4/5.2; }
+  #serena-root .hero-gallery img { width:100%; height:100%; object-fit: cover; display:block; transition: transform 1.2s var(--ease); }
+  #serena-root .hero-gallery figure:hover img { transform: scale(1.04); }
+  #serena-root .hero-gallery figcaption { position:absolute; left: 14px; bottom: 12px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ivoire); background: rgba(23,18,14,.55); padding: 5px 10px; }
+  #serena-root .hero-fade { height: 70px; background: linear-gradient(to bottom, transparent, rgba(23,18,14,.0)); }
   @keyframes fadeUp { from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:none; } }
+  @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
 
-  /* process */
-  #serena-root .process { padding: 64px 0; border-bottom: 1px solid var(--line); }
-  #serena-root .process-grid { display:grid; grid-template-columns: repeat(4,1fr); gap: 30px; margin-top: 34px; }
-  #serena-root .step .num { font-family: var(--font-display); font-style: italic; color: var(--or-profond); font-size: 20px; }
-  #serena-root .step h3 { font-size: 19px; margin-top: 8px; }
-  #serena-root .step p { color: var(--text-soft); font-size: 14px; margin-top: 8px; }
+  /* promise strip */
+  #serena-root .promise { background: var(--noir); border-top: 1px solid var(--line-dark); }
+  #serena-root .promise-grid { display:grid; grid-template-columns: repeat(4, 1fr); }
+  #serena-root .promise-item { display:flex; align-items:center; gap: 14px; padding: 22px 18px; color: var(--ivoire); border-left: 1px solid var(--line-dark); }
+  #serena-root .promise-item:first-child { border-left: 0; padding-left: 0; }
+  #serena-root .promise-item svg { width: 26px; height: 26px; color: var(--or); flex-shrink: 0; }
+  #serena-root .promise-item strong { display:block; font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.2; }
+  #serena-root .promise-item span { font-size: 12.5px; color: var(--text-soft-dark); }
+
+  /* collections */
+  #serena-root .collections { padding: 92px 0 40px; }
+  #serena-root .coll-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  #serena-root .coll { position: relative; display:block; border:0; padding:0; background: var(--ivoire-panel); cursor:pointer; overflow:hidden; aspect-ratio: 3/4; text-align:left; color: var(--ivoire); }
+  #serena-root .coll img { position:absolute; inset:0; width:100%; height:100%; object-fit: cover; transition: transform 1s var(--ease); }
+  #serena-root .coll::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(23,18,14,.78) 0%, rgba(23,18,14,.15) 45%, transparent 70%); transition: background .4s ease; }
+  #serena-root .coll:hover img { transform: scale(1.06); }
+  #serena-root .coll .coll-txt { position:absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; }
+  #serena-root .coll .coll-txt .label-caps { color: var(--or); }
+  #serena-root .coll .coll-txt strong { display:block; font-family: var(--font-display); font-size: 27px; font-weight: 600; line-height: 1.1; margin-top: 6px; }
+  #serena-root .coll .coll-txt small { display:inline-flex; gap: 8px; align-items:center; margin-top: 10px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ivoire); border-bottom: 1px solid var(--or); padding-bottom: 2px; opacity: .9; }
+  #serena-root .coll:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
 
   /* catalogue */
-  #serena-root .catalogue { padding: 64px 0 84px; }
-  #serena-root .cat-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap: 18px; margin-bottom: 30px; }
+  #serena-root .catalogue { padding: 72px 0 96px; }
+  #serena-root .cat-tools { display:flex; align-items:center; justify-content:space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 34px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
   #serena-root .filters { display:flex; gap: 8px; flex-wrap: wrap; }
   #serena-root .filters button {
-    font-family: var(--font-body); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
-    padding: 9px 16px; border: 1px solid var(--line); background: transparent; border-radius: 999px; cursor:pointer; color: var(--encre);
-    transition: all .15s ease;
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; padding: 10px 16px; border: 1px solid var(--line);
+    background: transparent; border-radius: 999px; cursor:pointer; color: var(--encre); transition: all .2s ease; display:inline-flex; align-items:center; gap: 8px;
   }
+  #serena-root .filters button:hover { border-color: var(--or); }
+  #serena-root .filters button .n { font-size: 10.5px; color: var(--text-soft); letter-spacing: 0; }
   #serena-root .filters button.active { background: var(--encre); color: var(--ivoire); border-color: var(--encre); }
+  #serena-root .filters button.active .n { color: var(--or); }
   #serena-root .filters button:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+  #serena-root .search { display:flex; align-items:center; gap: 10px; min-width: 260px; border-bottom: 1px solid var(--encre); padding: 8px 2px; color: var(--text-soft); }
+  #serena-root .search svg { width: 16px; height: 16px; flex-shrink: 0; }
+  #serena-root .search input { border:0; outline:0; background: transparent; width: 100%; font-family: var(--font-body); font-size: 14px; color: var(--encre); }
+  #serena-root .search input::placeholder { color: var(--text-soft); }
+  #serena-root .search .clear { background:none; border:0; cursor:pointer; color: var(--text-soft); font-size: 18px; line-height: 1; padding: 0 2px; }
 
-  #serena-root .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-  #serena-root .card {
-    background: var(--ivoire-panel); border: 1px solid var(--line); border-radius: var(--radius);
-    overflow:hidden; display:flex; flex-direction:column; opacity:0; transform: translateY(10px);
-    animation: rise .5s ease forwards;
-  }
+  #serena-root .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 40px 26px; }
+  #serena-root .card { background: transparent; display:flex; flex-direction:column; opacity:0; transform: translateY(12px); animation: rise .6s var(--ease) forwards; }
   @keyframes rise { to { opacity:1; transform:none; } }
-  #serena-root .card .thumb { aspect-ratio: 4/3; background: #DED2AE; display:flex; align-items:center; justify-content:center; overflow:hidden; cursor: pointer; position:relative; }
-  #serena-root .card .thumb img { width:100%; height:100%; object-fit: cover; transition: transform .35s ease; }
-  #serena-root .card .thumb:hover img { transform: scale(1.045); }
-  #serena-root .card .thumb.empty { color: var(--or-profond); font-family: var(--font-body); font-size: 11px; text-transform:uppercase; letter-spacing:.1em; }
-  #serena-root .card .thumb .count-badge { position:absolute; bottom:8px; right:8px; background:rgba(23,18,14,.72); color:var(--ivoire); font-size:10px; padding:3px 8px; border-radius:999px; letter-spacing:.06em; }
-  #serena-root .card .body { padding: 18px 20px 20px; display:flex; flex-direction:column; gap: 8px; flex:1; }
-  #serena-root .card .cat-tag { font-family: var(--font-body); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--or-profond); }
-  #serena-root .card h3 { font-size: 20px; cursor:pointer; }
-  #serena-root .card .desc { font-size: 13.5px; color: var(--text-soft); flex:1; }
-  #serena-root .card .price-row { display:flex; align-items:center; justify-content:space-between; margin-top: 8px; }
-  #serena-root .card .price { font-family: var(--font-display); font-size: 18px; font-style: italic; color: var(--encre); }
-  #serena-root .card .wa-btn {
-    font-size: 12px; letter-spacing:.03em; padding: 9px 16px; border-radius: var(--radius); background: transparent; color: var(--encre);
-    border: 1px solid var(--or); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition: all .15s ease;
+  #serena-root .card .thumb { aspect-ratio: 4/5; background: var(--ivoire-panel); display:flex; align-items:center; justify-content:center; overflow:hidden; cursor: pointer; position:relative; }
+  #serena-root .card .thumb img { width:100%; height:100%; object-fit: cover; transition: transform .9s var(--ease), opacity .5s ease; }
+  #serena-root .card .thumb img.alt { position:absolute; inset:0; opacity: 0; }
+  #serena-root .card .thumb:hover img { transform: scale(1.05); }
+  #serena-root .card .thumb:hover img.alt { opacity: 1; }
+  #serena-root .card .thumb.empty { color: var(--or-profond); font-size: 11px; text-transform:uppercase; letter-spacing:.12em; }
+  #serena-root .card .thumb .count-badge { position:absolute; top:12px; left:12px; z-index: 2; background:rgba(23,18,14,.72); color:var(--ivoire); font-size:10px; padding:4px 9px; letter-spacing:.1em; text-transform: uppercase; }
+  #serena-root .card .thumb .quick { position:absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; background: rgba(243,236,220,.95); color: var(--encre); text-align:center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; padding: 11px; transform: translateY(calc(100% + 14px)); transition: transform .45s var(--ease); }
+  #serena-root .card .thumb:hover .quick { transform: none; }
+  #serena-root .card .body { padding: 18px 2px 0; display:flex; flex-direction:column; gap: 6px; flex:1; }
+  #serena-root .card .cat-tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: .16em; color: var(--or-profond); }
+  #serena-root .card h3 { font-size: 23px; cursor:pointer; transition: color .2s ease; }
+  #serena-root .card h3:hover { color: var(--or-profond); }
+  #serena-root .card .desc { font-size: 13.5px; color: var(--text-soft); flex:1; display:-webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow:hidden; }
+  #serena-root .card .price-row { display:flex; align-items:center; justify-content:space-between; gap: 12px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+  #serena-root .card .price { font-family: var(--font-display); font-size: 20px; font-style: italic; color: var(--encre); }
+  #serena-root .wa-btn {
+    font-size: 11.5px; letter-spacing:.1em; text-transform: uppercase; padding: 10px 16px; border-radius: var(--radius); background: transparent; color: var(--encre);
+    border: 1px solid var(--or); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition: all .2s ease; white-space: nowrap;
   }
-  #serena-root .card .wa-btn:hover { background: var(--or); color: var(--ivoire); }
-  #serena-root .card .admin-row { display:flex; gap:8px; margin-top: 8px; }
-  #serena-root .card .admin-row button { flex:1; font-size: 11px; padding: 7px; border-radius: var(--radius); cursor:pointer; border: 1px solid var(--line); background: var(--ivoire); }
+  #serena-root .wa-btn svg { width: 14px; height: 14px; }
+  #serena-root .wa-btn:hover { background: var(--or); color: var(--noir); }
+  #serena-root .card .admin-row { display:flex; gap:8px; margin-top: 10px; }
+  #serena-root .card .admin-row button { flex:1; font-size: 11px; padding: 8px; border-radius: var(--radius); cursor:pointer; border: 1px solid var(--line); background: var(--ivoire-clair); }
   #serena-root .card .admin-row button.danger { color: #8a3324; border-color: #8a3324; }
 
-  #serena-root .empty-state { text-align:center; padding: 54px 20px; color: var(--text-soft); }
+  #serena-root .skeleton .thumb, #serena-root .skeleton .sk-line { background: linear-gradient(90deg, var(--ivoire-panel) 0%, #f1e8d5 50%, var(--ivoire-panel) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  #serena-root .skeleton .sk-line { height: 14px; margin-top: 10px; }
+  #serena-root .skeleton .sk-line.short { width: 40%; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  #serena-root .empty-state { text-align:center; padding: 64px 20px; color: var(--text-soft); border: 1px solid var(--line); background: var(--ivoire-clair); }
   #serena-root .empty-state .label-caps { display:block; margin-bottom: 10px; }
+  #serena-root .empty-state p { max-width: 46ch; margin: 0 auto 22px; }
+
+  /* savoir-faire */
+  #serena-root .process { padding: 92px 0; background: var(--ivoire-panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  #serena-root .process-layout { display:grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items:center; }
+  #serena-root .process-photo { position:relative; aspect-ratio: 4/5; overflow:hidden; background: var(--ivoire); }
+  #serena-root .process-photo img { width:100%; height:100%; object-fit: cover; display:block; }
+  #serena-root .process-photo .stamp { position:absolute; right: 18px; bottom: 18px; background: var(--noir); color: var(--ivoire); padding: 16px 18px; max-width: 220px; border-top: 2px solid var(--or); }
+  #serena-root .process-photo .stamp strong { display:block; font-family: var(--font-display); font-size: 20px; font-weight: 500; font-style: italic; color: var(--or); line-height: 1.2; }
+  #serena-root .process h2 { font-size: clamp(32px, 4vw, 46px); margin-top: 10px; }
+  #serena-root .process-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 34px 30px; margin-top: 40px; }
+  #serena-root .step { border-top: 1px solid var(--or); padding-top: 16px; }
+  #serena-root .step .num { font-family: var(--font-display); font-style: italic; color: var(--or-profond); font-size: 22px; }
+  #serena-root .step h3 { font-size: 22px; margin-top: 4px; }
+  #serena-root .step p { color: var(--text-soft); font-size: 14px; margin-top: 8px; }
+
+  /* cta band */
+  #serena-root .cta-band { position:relative; overflow:hidden; background: var(--noir); color: var(--ivoire); padding: 88px 0; text-align:center; }
+  #serena-root .cta-band .wm { position:absolute; right: -60px; top: 50%; transform: translateY(-50%); opacity: .05; filter: brightness(0) invert(1); pointer-events:none; }
+  #serena-root .cta-band .wm img { width: 420px; }
+  #serena-root .cta-band h2 { font-size: clamp(32px, 4.4vw, 54px); color: var(--ivoire); max-width: 18ch; margin: 14px auto 0; }
+  #serena-root .cta-band h2 em { color: var(--or); }
+  #serena-root .cta-band p { color: var(--text-soft-dark); max-width: 46ch; margin: 18px auto 0; font-weight: 300; }
+  #serena-root .cta-band .hero-cta { animation: none; }
 
   /* about */
-  #serena-root .about { padding: 64px 0; background: var(--ivoire-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  #serena-root .about-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items:start; }
-  #serena-root .about h2 { font-size: 27px; margin-top: 10px; }
-  #serena-root .about p { color: var(--text-soft); font-size: 15px; margin-top: 16px; }
-  #serena-root .contact-list { margin-top: 20px; display:flex; flex-direction:column; gap: 12px; }
-  #serena-root .contact-list a { font-size: 15px; display:flex; align-items:center; gap: 10px; text-decoration:none; }
-  #serena-root .contact-list a:hover { color: var(--or-profond); }
+  #serena-root .about { padding: 92px 0; }
+  #serena-root .about-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items:start; }
+  #serena-root .about h2 { font-size: clamp(32px, 4vw, 46px); margin-top: 10px; }
+  #serena-root .about p { color: var(--text-soft); font-size: 15.5px; margin-top: 18px; max-width: 54ch; }
+  #serena-root .contact-card { background: var(--ivoire-clair); border: 1px solid var(--line); border-top: 2px solid var(--or); padding: 34px; }
+  #serena-root .contact-card h3 { font-size: 28px; margin-top: 8px; }
+  #serena-root .contact-list { margin-top: 22px; display:flex; flex-direction:column; }
+  #serena-root .contact-list a { display:flex; align-items:center; justify-content:space-between; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration:none; font-size: 15px; transition: color .2s ease, padding .3s var(--ease); }
+  #serena-root .contact-list a:last-child { border-bottom: 1px solid var(--line); }
+  #serena-root .contact-list a span.ic { display:flex; align-items:center; gap: 12px; }
+  #serena-root .contact-list a svg { width: 18px; height: 18px; color: var(--or-profond); }
+  #serena-root .contact-list a:hover { color: var(--or-profond); padding-left: 6px; }
+  #serena-root .contact-list a .arr { color: var(--or); }
 
   /* footer */
-  footer.site-foot { padding: 26px 0; background: var(--noir); }
-  #serena-root .foot-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-  #serena-root .foot-brand { display:flex; align-items:center; gap:10px; color: var(--text-soft-dark); font-size: 11px; text-transform:uppercase; letter-spacing:.1em; }
-  #serena-root .foot-brand img { filter: brightness(0) invert(1); opacity: .85; }
-  #serena-root .admin-link { background:none; border:none; font-family: var(--font-body); font-size: 10px; color: var(--text-soft-dark); cursor:pointer; text-transform:uppercase; letter-spacing:.1em; }
-  #serena-root .admin-link:hover { color: var(--or); }
+  #serena-root footer.site-foot { padding: 64px 0 26px; background: var(--noir); color: var(--ivoire); border-top: 2px solid var(--or); }
+  #serena-root .foot-grid { display:grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line-dark); }
+  #serena-root .foot-logo { display:flex; align-items:center; gap: 12px; font-family: var(--font-display); font-size: 26px; }
+  #serena-root .foot-logo img { filter: brightness(0) invert(1); opacity: .9; }
+  #serena-root .foot-logo em { color: var(--or); font-style: italic; font-weight: 500; }
+  #serena-root .foot-grid p { color: var(--text-soft-dark); font-size: 14px; margin-top: 16px; max-width: 36ch; font-weight: 300; }
+  #serena-root .foot-col { display:flex; flex-direction:column; align-items:flex-start; gap: 10px; }
+  #serena-root .foot-col .label-caps { margin-bottom: 6px; }
+  #serena-root .foot-col a, #serena-root .foot-col button { background:none; border:0; padding:0; cursor:pointer; color: var(--ivoire); opacity: .82; font-size: 14px; text-decoration:none; transition: color .2s ease, opacity .2s ease; }
+  #serena-root .foot-col a:hover, #serena-root .foot-col button:hover { color: var(--or); opacity: 1; }
+  #serena-root .foot-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top: 22px; color: var(--text-soft-dark); font-size: 11px; text-transform:uppercase; letter-spacing:.12em; }
+  #serena-root .admin-link { background:none; border:none; font-family: var(--font-body); font-size: 10px; color: var(--text-soft-dark); cursor:pointer; text-transform:uppercase; letter-spacing:.12em; opacity: .6; }
+  #serena-root .admin-link:hover { color: var(--or); opacity: 1; }
+
+  /* floating whatsapp */
+  #serena-root .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: var(--noir); color: var(--or); display:flex; align-items:center; justify-content:center; box-shadow: var(--shadow); border: 1px solid var(--or); transition: transform .25s ease, background .25s ease; }
+  #serena-root .wa-float svg { width: 26px; height: 26px; }
+  #serena-root .wa-float:hover { transform: translateY(-3px); background: var(--or); color: var(--noir); }
 
   /* admin panel */
   #serena-root .admin-banner { background: var(--noir); color: var(--ivoire); border-bottom: 1px solid var(--line-dark); }
   #serena-root .admin-banner .wrap { display:flex; justify-content:space-between; align-items:center; padding: 12px 28px; }
   #serena-root .admin-banner button { background:none; border:1px solid var(--or); color:var(--or); padding: 7px 14px; border-radius: var(--radius); font-size:12px; cursor:pointer; }
   #serena-root .admin-banner button:hover { background: rgba(199,166,98,.12); }
-
   #serena-root .admin-panel { padding: 40px 0 60px; }
-  #serena-root .admin-form {
-    background: var(--ivoire-panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 26px; display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 36px;
-  }
+  #serena-root .admin-form { background: var(--ivoire-panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 36px; }
   #serena-root .admin-form .full { grid-column: 1 / -1; }
-  #serena-root .field label { display:block; font-family: var(--font-body); font-size: 10px; text-transform:uppercase; letter-spacing:.08em; color: var(--text-soft); margin-bottom: 7px; }
-  #serena-root .field input, #serena-root .field select, #serena-root .field textarea {
-    width:100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: var(--radius);
-    font-family: var(--font-body); font-size: 14px; background: var(--ivoire); color: var(--encre);
-  }
+  #serena-root .field label { display:block; font-size: 10px; text-transform:uppercase; letter-spacing:.08em; color: var(--text-soft); margin-bottom: 7px; }
+  #serena-root .field input, #serena-root .field select, #serena-root .field textarea { width:100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; background: var(--ivoire); color: var(--encre); }
   #serena-root .field input:focus, #serena-root .field select:focus, #serena-root .field textarea:focus { outline: 1.5px solid var(--or); }
   #serena-root .field textarea { resize: vertical; min-height: 64px; }
   #serena-root .field .hint { font-size: 11px; color: var(--text-soft); margin-top: 5px; }
   #serena-root .img-row { display:flex; gap: 8px; margin-bottom: 8px; }
-  #serena-root .img-row input { flex:1; }
+  #serena-root .img-row input { flex:1; min-width: 0; }
   #serena-root .img-row button { flex-shrink:0; width: 38px; border: 1px solid var(--line); background: var(--ivoire); border-radius: var(--radius); cursor:pointer; color:#8a3324; }
   #serena-root .add-img-btn { margin-top: 4px; background:none; border:1px dashed var(--line); border-radius: var(--radius); padding: 9px 14px; font-size: 12.5px; color: var(--or-profond); cursor:pointer; width:100%; }
   #serena-root .add-img-btn:hover { border-color: var(--or); background: var(--ivoire); }
-  #serena-root .admin-form .full.actions { display:flex; gap: 14px; align-items:center; }
-  #serena-root .status-msg { font-size: 13px; color: var(--or-profond); font-style: italic; font-family: var(--font-display); }
-
-  #serena-root .login-box { max-width: 360px; margin: 70px auto; text-align:center; }
+  #serena-root .admin-form .full.actions { display:flex; gap: 14px; align-items:center; flex-wrap: wrap; }
+  #serena-root .status-msg { font-size: 14px; color: var(--or-profond); font-style: italic; font-family: var(--font-display); }
+  #serena-root .login-box { max-width: 360px; margin: 70px auto; text-align:center; display:flex; flex-direction:column; align-items:center; }
   #serena-root .login-box input { width:100%; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); margin: 18px 0; font-size:14px; background: var(--ivoire-panel); }
   #serena-root .login-error { color:#8a3324; font-size:13px; margin-top:10px; }
 
   /* modal / lightbox */
-  #serena-root .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(23,18,14,0.82); z-index: 100;
-    display:flex; align-items:center; justify-content:center; padding: 28px; animation: fadeIn .2s ease both;
-  }
-  @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
-  #serena-root .modal-card {
-    background: var(--ivoire); border-radius: var(--radius); max-width: 960px; width:100%; height: min(620px, 88vh);
-    display:grid; grid-template-columns: 1.3fr 1fr; overflow:hidden; position:relative; animation: fadeUp .25s ease both;
-  }
-  #serena-root .modal-close {
-    position:absolute; top:14px; right:14px; z-index:5; width:34px; height:34px; border-radius:50%;
-    background: rgba(23,18,14,0.6); color:var(--ivoire); border:none; cursor:pointer; font-size:18px; line-height:1;
-  }
+  #serena-root .modal-backdrop { position: fixed; inset: 0; background: rgba(23,18,14,0.86); z-index: 100; display:flex; align-items:center; justify-content:center; padding: 28px; animation: fadeIn .2s ease both; }
+  #serena-root .modal-card { background: var(--ivoire); max-width: 1000px; width:100%; height: min(640px, 88vh); display:grid; grid-template-columns: 1.3fr 1fr; overflow:hidden; position:relative; animation: fadeUp .3s var(--ease) both; }
+  #serena-root .modal-close { position:absolute; top:14px; right:14px; z-index:5; width:38px; height:38px; border-radius:50%; background: rgba(23,18,14,0.65); color:var(--ivoire); border:none; cursor:pointer; font-size:20px; line-height:1; }
   #serena-root .modal-close:hover { background: var(--noir); }
-  #serena-root .modal-media { background: #DED2AE; display:flex; flex-direction:column; height:100%; min-height:0; }
-  #serena-root .modal-main-img { flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden; min-height: 0; }
+  #serena-root .modal-media { background: var(--ivoire-panel); display:flex; flex-direction:column; height:100%; min-height:0; }
+  #serena-root .modal-main-img { position:relative; flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden; min-height: 0; }
   #serena-root .modal-main-img img { width:100%; height:100%; object-fit: contain; }
-  #serena-root .modal-main-img .empty { color: var(--or-profond); font-family: var(--font-body); font-size: 12px; text-transform:uppercase; letter-spacing:.1em; }
-  #serena-root .modal-thumbs { display:flex; gap:8px; padding: 10px; overflow-x:auto; background: rgba(0,0,0,.06); flex-shrink:0; }
-  #serena-root .modal-thumbs img { width:56px; height:56px; object-fit:cover; border-radius: var(--radius); cursor:pointer; opacity:.55; border: 1.5px solid transparent; }
+  #serena-root .modal-main-img .empty { color: var(--or-profond); font-size: 12px; text-transform:uppercase; letter-spacing:.12em; }
+  #serena-root .modal-nav { position:absolute; top:50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(243,236,220,.9); color: var(--encre); cursor:pointer; font-size: 20px; line-height: 1; box-shadow: var(--shadow); }
+  #serena-root .modal-nav.prev { left: 12px; }
+  #serena-root .modal-nav.next { right: 12px; }
+  #serena-root .modal-nav:hover { background: var(--or); }
+  #serena-root .modal-thumbs { display:flex; gap:8px; padding: 10px; overflow-x:auto; background: rgba(0,0,0,.05); flex-shrink:0; }
+  #serena-root .modal-thumbs img { width:58px; height:58px; object-fit:cover; cursor:pointer; opacity:.55; border: 1.5px solid transparent; transition: opacity .2s ease; }
+  #serena-root .modal-thumbs img:hover { opacity: .85; }
   #serena-root .modal-thumbs img.active { opacity:1; border-color: var(--or); }
-  #serena-root .modal-info { padding: 34px 30px; overflow-y:auto; display:flex; flex-direction:column; }
+  #serena-root .modal-info { padding: 40px 34px; overflow-y:auto; display:flex; flex-direction:column; }
   #serena-root .modal-info .cat-tag { font-size:11px; }
-  #serena-root .modal-info h2 { font-size: 28px; margin-top: 10px; }
-  #serena-root .modal-info .desc { color: var(--text-soft); font-size: 14.5px; margin-top: 16px; line-height:1.6; }
-  #serena-root .modal-info .price { font-family: var(--font-display); font-style: italic; font-size: 24px; margin-top: 22px; }
-  #serena-root .modal-info .wa-btn { margin-top: 22px; align-self:flex-start; padding: 12px 22px; font-size:13px; }
+  #serena-root .modal-info h2 { font-size: 34px; margin-top: 10px; }
+  #serena-root .modal-info .desc { color: var(--text-soft); font-size: 15px; margin-top: 16px; line-height:1.7; }
+  #serena-root .modal-info .price { font-family: var(--font-display); font-style: italic; font-size: 26px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+  #serena-root .modal-info .modal-actions { display:flex; flex-direction:column; gap: 10px; margin-top: 22px; }
+  #serena-root .modal-info .modal-note { font-size: 12.5px; color: var(--text-soft); margin-top: 14px; }
+
+  /* responsive */
+  @media (max-width: 1024px) {
+    #serena-root .promise-grid { grid-template-columns: 1fr 1fr; }
+    #serena-root .promise-item:nth-child(3) { border-left: 0; padding-left: 0; }
+    #serena-root .promise-item { border-top: 1px solid var(--line-dark); }
+    #serena-root .promise-item:nth-child(-n+2) { border-top: 0; }
+    #serena-root .coll-grid { grid-template-columns: 1fr 1fr; }
+    #serena-root .process-layout { grid-template-columns: 1fr; gap: 40px; }
+    #serena-root .process-photo { aspect-ratio: 16/10; }
+  }
+  @media (max-width: 860px) {
+    #serena-root nav.main-nav { display:none; }
+    #serena-root .burger { display:flex; }
+    #serena-root .head-actions .btn { display:none; }
+    #serena-root .grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+    #serena-root .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    #serena-root .foot-grid { grid-template-columns: 1fr 1fr; }
+    #serena-root .foot-grid > :first-child { grid-column: 1 / -1; }
+    #serena-root .hero { padding-top: 72px; }
+    #serena-root .hero-mark-watermark img { width: 380px; }
+    #serena-root .hero-gallery { gap: 10px; margin-top: 48px; }
+    #serena-root .collections, #serena-root .about, #serena-root .process { padding: 64px 0; }
+    #serena-root .catalogue { padding: 56px 0 72px; }
+    #serena-root .search { min-width: 0; width: 100%; order: -1; }
+  }
   @media (max-width: 720px) {
     #serena-root .modal-card { grid-template-columns: 1fr; height: auto; max-height: 92vh; overflow-y:auto; }
-    #serena-root .modal-media { height: 46vh; min-height: 260px; }
-    #serena-root .modal-info { overflow-y: visible; }
-  }
-
-  @media (max-width: 860px) {
-    #serena-root .process-grid { grid-template-columns: 1fr 1fr; }
-    #serena-root .grid { grid-template-columns: 1fr 1fr; }
-    #serena-root .about-grid { grid-template-columns: 1fr; }
-    #serena-root nav.main-nav { display:none; }
-    #serena-root .hero { padding: 84px 0 72px; }
-    #serena-root .hero-mark-watermark img { width: 380px; }
+    #serena-root .modal-media { height: 50vh; min-height: 260px; }
+    #serena-root .modal-info { overflow-y: visible; padding: 26px 22px 30px; }
   }
   @media (max-width: 560px) {
-    #serena-root .grid { grid-template-columns: 1fr; }
-    #serena-root .process-grid { grid-template-columns: 1fr 1fr; }
     #serena-root .admin-form { grid-template-columns: 1fr; }
+    #serena-root .hero-gallery { grid-template-columns: 1fr 1fr; }
+    #serena-root .hero-gallery figure:nth-child(3) { display:none; }
+    #serena-root .hero-gallery figure:nth-child(2) { aspect-ratio: 4/5; }
   }
   @media (max-width: 480px) {
-    #serena-root .wrap { padding: 0 16px; }
-    #serena-root .head-row { flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 0; }
-    #serena-root .logo { order: 1; }
-    #serena-root nav.main-nav { order: 3; }
-    #serena-root header.site-head .btn { order: 2; padding: 10px 16px; font-size: 12px; }
-    #serena-root .hero { padding: 56px 0 48px; }
-    #serena-root .hero .sub { font-size: 15px; }
+    #serena-root .wrap { padding: 0 18px; }
+    #serena-root .topbar { font-size: 9.5px; letter-spacing: .14em; }
+    #serena-root .logo { font-size: 20px; gap: 9px; }
+    #serena-root .hero { padding-top: 56px; }
+    #serena-root .hero .sub { font-size: 15.5px; }
     #serena-root .hero-cta { flex-direction: column; width: 100%; }
-    #serena-root .hero-cta .btn { width: 100%; justify-content: center; }
-    #serena-root .btn { padding: 12px 18px; font-size: 12.5px; }
+    #serena-root .hero-cta .btn { width: 100%; }
+    #serena-root .promise-grid { grid-template-columns: 1fr; }
+    #serena-root .promise-item, #serena-root .promise-item:nth-child(3) { border-left: 0; padding: 16px 0; border-top: 1px solid var(--line-dark); }
+    #serena-root .promise-item:first-child { border-top: 0; }
+    #serena-root .coll-grid { gap: 10px; }
+    #serena-root .coll .coll-txt { left: 14px; right: 14px; bottom: 14px; }
+    #serena-root .coll .coll-txt strong { font-size: 21px; }
+    #serena-root .coll .coll-txt small { display:none; }
+    #serena-root .grid { gap: 28px 12px; }
+    #serena-root .card h3 { font-size: 19px; }
+    #serena-root .card .desc { display:none; }
+    #serena-root .card .price-row { flex-direction: column; align-items: stretch; gap: 10px; }
+    #serena-root .card .price { font-size: 18px; }
+    #serena-root .wa-btn { justify-content:center; padding: 10px 8px; }
+    #serena-root .card .thumb .quick { display:none; }
+    #serena-root .process-grid { grid-template-columns: 1fr; gap: 24px; }
+    #serena-root .contact-card { padding: 24px; }
     #serena-root .modal-backdrop { padding: 0; }
-    #serena-root .modal-card { height: auto; max-height: 100vh; border-radius: 0; }
-    #serena-root .modal-media { height: 42vh; min-height: 220px; }
-    #serena-root .cat-head { flex-direction: column; align-items: flex-start; }
-    #serena-root .process-grid { grid-template-columns: 1fr; }
-    #serena-root .img-row input { min-width: 0; }
+    #serena-root .modal-card { height: 100%; max-height: 100vh; }
+    #serena-root .modal-media { height: 48vh; }
+    #serena-root .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+  }
+  @media (hover: none) {
+    #serena-root .card .thumb .quick { display:none; }
+    #serena-root .card .thumb img.alt { display:none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #serena-root .card,
-    #serena-root .hero-mark-small, #serena-root .hero .eyebrow, #serena-root .hero h1, #serena-root .hero .sub, #serena-root .hero-cta {
-      animation: none; opacity:1; transform:none;
-    }
+    html { scroll-behavior: auto; }
+    #serena-root *, #serena-root *::before, #serena-root *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+    #serena-root .reveal { opacity: 1; transform: none; }
   }
 </style>
+</head>
+<body>
 
 <div id="serena-root">
   <div id="app-root"></div>
@@ -381,37 +525,69 @@ function useProducts(){
   return { products, loaded, addProduct, updateProduct, deleteProduct };
 }
 
+const el = React.createElement;
+
+function Icon({ name }){
+  const p = { viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:1.5, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':'true' };
+  switch (name) {
+    case 'whatsapp': return el('svg', {viewBox:'0 0 24 24', fill:'currentColor', 'aria-hidden':'true'},
+      el('path', {d:'M12.04 2a9.9 9.9 0 0 0-8.47 15.03L2.5 21.5l4.58-1.05A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.72.62.64-2.64-.2-.31a8.2 8.2 0 1 1 6.76 3.66Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.46-.29Z'})
+    );
+    case 'instagram': return el('svg', p, el('rect', {x:3, y:3, width:18, height:18, rx:5}), el('circle', {cx:12, cy:12, r:4}), el('circle', {cx:17.5, cy:6.5, r:.6, fill:'currentColor'}));
+    case 'facebook': return el('svg', p, el('path', {d:'M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15Z'}));
+    case 'search': return el('svg', p, el('circle', {cx:11, cy:11, r:7}), el('path', {d:'m20 20-3.5-3.5'}));
+    case 'gem': return el('svg', p, el('path', {d:'M6 3h12l3 6-9 12L3 9l3-6Z'}), el('path', {d:'M3 9h18M12 21 8 9l4-6 4 6-4 12'}));
+    case 'hand': return el('svg', p, el('path', {d:'M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-7.5v-1a1.5 1.5 0 0 1 3 0V12m0-6.5a1.5 1.5 0 0 1 3 0V13m0-4.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.9-2.5L3.6 15a1.5 1.5 0 0 1 2.4-1.8L8 15.5'}));
+    case 'truck': return el('svg', p, el('path', {d:'M3 6h11v9H3zM14 9h4l3 3v3h-7'}), el('circle', {cx:7, cy:17.5, r:1.8}), el('circle', {cx:17, cy:17.5, r:1.8}));
+    case 'chat': return el('svg', p, el('path', {d:'M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z'}), el('path', {d:'M8.5 12h.01M12 12h.01M15.5 12h.01'}));
+    default: return null;
+  }
+}
+
 function ProductModal({ product, onClose }){
   const images = getImages(product);
   const [idx, setIdx] = useState(0);
+  const many = images.length > 1;
+  const go = (d) => setIdx(i => (i + d + images.length) % images.length);
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (many && e.key === 'ArrowRight') go(1);
+      if (many && e.key === 'ArrowLeft') go(-1);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [onClose, many]);
 
-  return React.createElement('div', {className:'modal-backdrop', onClick: onClose},
-    React.createElement('div', {className:'modal-card', onClick: (e) => e.stopPropagation()},
-      React.createElement('button', {className:'modal-close', onClick: onClose}, '\u00D7'),
-      React.createElement('div', {className:'modal-media'},
-        React.createElement('div', {className:'modal-main-img'},
+  return el('div', {className:'modal-backdrop', onClick: onClose},
+    el('div', {className:'modal-card', role:'dialog', 'aria-modal':'true', 'aria-label': product.name, onClick: (e) => e.stopPropagation()},
+      el('button', {className:'modal-close', onClick: onClose, 'aria-label':'Fermer'}, '×'),
+      el('div', {className:'modal-media'},
+        el('div', {className:'modal-main-img'},
           images.length
-            ? React.createElement('img', {src: images[idx], alt: product.name})
-            : React.createElement('span', {className:'empty'}, 'Photo à venir')
+            ? el('img', {src: images[idx], alt: product.name + (many ? ' — photo ' + (idx + 1) : '')})
+            : el('span', {className:'empty'}, 'Photo à venir'),
+          many ? el('button', {className:'modal-nav prev', onClick: () => go(-1), 'aria-label':'Photo précédente'}, '‹') : null,
+          many ? el('button', {className:'modal-nav next', onClick: () => go(1), 'aria-label':'Photo suivante'}, '›') : null
         ),
-        images.length > 1 ? React.createElement('div', {className:'modal-thumbs'},
-          images.map((src, i) => React.createElement('img', {
-            key:i, src, className: i === idx ? 'active' : '', onClick: () => setIdx(i)
+        many ? el('div', {className:'modal-thumbs'},
+          images.map((src, i) => el('img', {
+            key:i, src, alt:'', className: i === idx ? 'active' : '', onClick: () => setIdx(i)
           }))
         ) : null
       ),
-      React.createElement('div', {className:'modal-info'},
-        React.createElement('span', {className:'cat-tag label-caps'}, product.category),
-        React.createElement('h2', null, product.name),
-        product.desc ? React.createElement('p', {className:'desc'}, product.desc) : null,
-        React.createElement('span', {className:'price'}, product.price ? product.price + ' DT' : 'Sur devis'),
-        React.createElement('a', {className:'btn wa-btn', style:{border:'1px solid var(--or)', background:'transparent', color:'var(--encre)'}, href: waLink(product.name), target:'_blank', rel:'noopener noreferrer'}, 'Contacter sur WhatsApp')
+      el('div', {className:'modal-info'},
+        el('span', {className:'cat-tag label-caps'}, product.category),
+        el('h2', null, product.name),
+        product.desc ? el('p', {className:'desc'}, product.desc) : null,
+        el('span', {className:'price'}, product.price ? product.price + ' DT' : 'Prix sur devis'),
+        el('div', {className:'modal-actions'},
+          el('a', {className:'btn', href: waLink(product.name), target:'_blank', rel:'noopener noreferrer'}, el(Icon, {name:'whatsapp'}), 'Commander sur WhatsApp')
+        ),
+        el('p', {className:'modal-note'}, 'Livraison et installation chez vous. Réponse rapide sur WhatsApp.')
       )
     )
   );
@@ -419,24 +595,27 @@ function ProductModal({ product, onClose }){
 
 function ProductCard({ product, isAdmin, onEdit, onDelete, onOpen, index }){
   const images = getImages(product);
-  return React.createElement('div', {className:'card', style:{animationDelay: (index*0.04)+'s'}},
-    React.createElement('div', {className:'thumb' + (images.length ? '' : ' empty'), onClick: () => onOpen && onOpen(product)},
+  return el('div', {className:'card', style:{animationDelay: Math.min(index, 12) * 0.05 + 's'}},
+    el('div', {className:'thumb' + (images.length ? '' : ' empty'), onClick: () => onOpen && onOpen(product), role: onOpen ? 'button' : null, tabIndex: onOpen ? 0 : null, 'aria-label': onOpen ? 'Voir ' + product.name : null,
+      onKeyDown: (e) => { if (onOpen && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onOpen(product); } }},
       images.length
-        ? React.createElement('img', {src: images[0], alt: product.name, onError: (e)=>{ e.target.style.display='none'; }})
-        : React.createElement('span', null, 'Photo à venir'),
-      images.length > 1 ? React.createElement('span', {className:'count-badge'}, '+' + (images.length - 1)) : null
+        ? el('img', {src: images[0], alt: product.name, loading:'lazy', onError: (e)=>{ e.target.style.display='none'; }})
+        : el('span', null, 'Photo à venir'),
+      images.length > 1 ? el('img', {className:'alt', src: images[1], alt:'', loading:'lazy', onError: (e)=>{ e.target.style.display='none'; }}) : null,
+      images.length > 1 ? el('span', {className:'count-badge'}, images.length + ' photos') : null,
+      onOpen && !isAdmin ? el('span', {className:'quick'}, 'Voir le détail') : null
     ),
-    React.createElement('div', {className:'body'},
-      React.createElement('span', {className:'cat-tag'}, product.category),
-      React.createElement('h3', {onClick: () => onOpen && onOpen(product)}, product.name),
-      product.desc ? React.createElement('p', {className:'desc'}, product.desc) : null,
-      React.createElement('div', {className:'price-row'},
-        React.createElement('span', {className:'price'}, product.price ? product.price + ' DT' : 'Sur devis'),
-        React.createElement('a', {className:'wa-btn', href: waLink(product.name), target:'_blank', rel:'noopener noreferrer', onClick: (e) => e.stopPropagation()}, 'Contacter')
+    el('div', {className:'body'},
+      el('span', {className:'cat-tag'}, product.category),
+      el('h3', {onClick: () => onOpen && onOpen(product)}, product.name),
+      product.desc ? el('p', {className:'desc'}, product.desc) : null,
+      el('div', {className:'price-row'},
+        el('span', {className:'price'}, product.price ? product.price + ' DT' : 'Sur devis'),
+        el('a', {className:'wa-btn', href: waLink(product.name), target:'_blank', rel:'noopener noreferrer', onClick: (e) => e.stopPropagation()}, el(Icon, {name:'whatsapp'}), 'Contacter')
       ),
-      isAdmin ? React.createElement('div', {className:'admin-row'},
-        React.createElement('button', {onClick: () => onEdit(product)}, 'Modifier'),
-        React.createElement('button', {className:'danger', onClick: () => onDelete(product.id)}, 'Supprimer')
+      isAdmin ? el('div', {className:'admin-row'},
+        el('button', {onClick: () => onEdit(product)}, 'Modifier'),
+        el('button', {className:'danger', onClick: () => onDelete(product.id)}, 'Supprimer')
       ) : null
     )
   );
@@ -577,123 +756,298 @@ function LoginBox({ onSuccess, onCancel }){
   );
 }
 
+const COLLECTIONS = [
+  { cat: 'Chambre', title: 'Chambre', img: 'images/chambre.jpg' },
+  { cat: 'Poufs / Chaises', title: 'Poufs & Chaises', img: 'images/poufs.jpg' },
+  { cat: "Meuble d'entrée", title: "Meuble d'entrée", img: 'images/entree.jpg' },
+  { cat: 'Autres', title: 'Pièces uniques', img: 'images/autres.jpg' }
+];
+
+const STEPS = [
+  ['I','Sélection','Des matériaux nobles et durables, choisis avec exigence.'],
+  ['II','Fabrication','Chaque meuble est fabriqué à l’atelier, avec un vrai souci du détail.'],
+  ['III','Finition','Des finitions soignées, à la main, pour un rendu raffiné.'],
+  ['IV','Livraison','Livraison et installation chez vous.']
+];
+
+const PROMISES = [
+  ['gem', 'Matériaux nobles', 'Choisis avec exigence'],
+  ['hand', 'Fait à l’atelier', 'Finitions à la main'],
+  ['truck', 'Livraison & installation', 'Directement chez vous'],
+  ['chat', 'Devis sur WhatsApp', 'Réponse rapide']
+];
+
+function scrollToId(id){
+  const node = document.getElementById(id);
+  if (node) node.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function useReveal(deps){
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll('#serena-root .reveal:not(.in)'));
+    if (!('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    nodes.forEach(n => io.observe(n));
+    const safety = setTimeout(() => nodes.forEach(n => n.classList.add('in')), 4000);
+    return () => { io.disconnect(); clearTimeout(safety); };
+  }, deps);
+}
+
+function SkeletonGrid(){
+  return el('div', {className:'grid', 'aria-hidden':'true'},
+    [0,1,2,3,4,5].map(i => el('div', {key:i, className:'card skeleton', style:{animationDelay: i*0.05+'s'}},
+      el('div', {className:'thumb'}),
+      el('div', {className:'sk-line short'}),
+      el('div', {className:'sk-line'})
+    ))
+  );
+}
+
 function Site(){
   const { products, loaded, addProduct, updateProduct, deleteProduct } = useProducts();
   const [view, setView] = useState('site'); // site | login | admin
   const [filter, setFilter] = useState('Tous');
+  const [query, setQuery] = useState('');
   const [openProduct, setOpenProduct] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const filtered = filter === 'Tous' ? products : products.filter(p => p.category === filter);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useReveal([view]);
 
-  if (view === 'login') return React.createElement(LoginBox, { onSuccess: () => setView('admin'), onCancel: () => setView('site') });
-  if (view === 'admin') return React.createElement(AdminPanel, { products, addProduct, updateProduct, deleteProduct, onExit: () => setView('site') });
+  if (view === 'login') return el(LoginBox, { onSuccess: () => setView('admin'), onCancel: () => setView('site') });
+  if (view === 'admin') return el(AdminPanel, { products, addProduct, updateProduct, deleteProduct, onExit: () => setView('site') });
 
-  return React.createElement(React.Fragment, null,
-    openProduct ? React.createElement(ProductModal, { product: openProduct, onClose: () => setOpenProduct(null) }) : null,
+  const q = query.trim().toLowerCase();
+  const filtered = products.filter(p =>
+    (filter === 'Tous' || p.category === filter) &&
+    (!q || [p.name, p.desc, p.category].some(v => String(v || '').toLowerCase().includes(q)))
+  );
+  const countFor = (c) => c === 'Tous' ? products.length : products.filter(p => p.category === c).length;
+  const showCategory = (c) => { setFilter(c); setQuery(''); setMenuOpen(false); scrollToId('sd-catalogue'); };
+  const goTo = (id) => { setMenuOpen(false); setTimeout(() => scrollToId(id), menuOpen ? 60 : 0); };
+  const ext = { target:'_blank', rel:'noopener noreferrer' };
+  const NAV = [['sd-collections','Collections'], ['sd-catalogue','Catalogue'], ['sd-process','Savoir-faire'], ['sd-about','Contact']];
 
-    React.createElement('header', {className:'site-head'},
-      React.createElement('div', {className:'wrap head-row'},
-        React.createElement('div', {className:'logo'},
-          React.createElement(Mark, {size:30}),
-          React.createElement('span', null, 'Serena ', React.createElement('em', null, 'Design'))
-        ),
-        React.createElement('nav', {className:'main-nav'},
-          React.createElement('button', {onClick: () => document.getElementById('sd-catalogue').scrollIntoView({behavior:'smooth'})}, 'Catalogue'),
-          React.createElement('button', {onClick: () => document.getElementById('sd-process').scrollIntoView({behavior:'smooth'})}, 'Savoir-faire'),
-          React.createElement('button', {onClick: () => document.getElementById('sd-about').scrollIntoView({behavior:'smooth'})}, 'À propos'),
-        ),
-        React.createElement('a', {className:'btn', href: waLink('votre maison'), target:'_blank', rel:'noopener noreferrer'}, 'WhatsApp')
+  return el(React.Fragment, null,
+    openProduct ? el(ProductModal, { product: openProduct, onClose: () => setOpenProduct(null) }) : null,
+
+    menuOpen ? el('div', {className:'mobile-menu', role:'dialog', 'aria-modal':'true', 'aria-label':'Menu'},
+      el('div', {className:'mm-top'},
+        el('div', {className:'logo'}, el('span', {style:{filter:'brightness(0) invert(1)'}}, el(Mark, {size:28})), el('span', null, 'Serena ', el('em', null, 'Design'))),
+        el('button', {className:'mm-close', onClick: () => setMenuOpen(false), 'aria-label':'Fermer le menu'}, '×')
+      ),
+      el('nav', null,
+        NAV.map(([id, label], i) => el('button', {key:id, onClick: () => goTo(id)}, el('em', null, '0' + (i + 1)), label))
+      ),
+      el('div', {className:'mm-foot'},
+        el('a', Object.assign({className:'btn on-dark', href: waLink('votre maison')}, ext), el(Icon, {name:'whatsapp'}), 'Écrire sur WhatsApp'),
+        el('div', {style:{display:'flex', gap:'18px', justifyContent:'center'}},
+          el('a', Object.assign({href: INSTAGRAM_URL, className:'link-arrow', style:{color:'var(--ivoire)'}}, ext), 'Instagram'),
+          el('a', Object.assign({href: FACEBOOK_URL, className:'link-arrow', style:{color:'var(--ivoire)'}}, ext), 'Facebook')
+        )
       )
-    ),
+    ) : null,
 
-    React.createElement('section', {className:'hero'},
-      React.createElement('div', {className:'hero-mark-watermark'}, React.createElement(Mark, {size: 260})),
-      React.createElement('div', {className:'wrap hero-inner'},
-        React.createElement(Mark, {size:52, className:'hero-mark-small'}),
-        React.createElement('div', {className:'eyebrow'},
-          React.createElement('span', {className:'dash'}),
-          React.createElement('span', {className:'label-caps on-dark'}, "Mobilier d'exception")
+    el('div', {className:'topbar'}, 'Mobilier d’exception  •  Livraison & installation'),
+
+    el('header', {className:'site-head' + (scrolled ? ' scrolled' : '')},
+      el('div', {className:'wrap head-row'},
+        el('a', {className:'logo', href:'#', onClick: (e) => { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }},
+          el(Mark, {size:30}),
+          el('span', null, 'Serena ', el('em', null, 'Design'))
         ),
-        React.createElement('h1', null, 'Un mobilier qui ', React.createElement('em', null, 'élève'), ' chaque intérieur.'),
-        React.createElement('p', {className:'sub'}, 'Serena Design crée des meubles raffinés pour la chambre, les tables, l\u2019entrée et bien plus — réalisés avec des matériaux nobles pour sublimer votre intérieur.'),
-        React.createElement('div', {className:'hero-cta'},
-          React.createElement('button', {className:'btn on-dark', onClick: () => document.getElementById('sd-catalogue').scrollIntoView({behavior:'smooth'})}, 'Découvrir la collection'),
-          React.createElement('a', {className:'btn btn-ghost on-dark', href: waLink('un projet de mobilier'), target:'_blank', rel:'noopener noreferrer'}, 'Demander un devis')
+        el('nav', {className:'main-nav', 'aria-label':'Navigation principale'},
+          NAV.map(([id, label]) => el('button', {key:id, onClick: () => scrollToId(id)}, label))
+        ),
+        el('div', {className:'head-actions'},
+          el('a', Object.assign({className:'btn btn-sm', href: waLink('votre maison')}, ext), el(Icon, {name:'whatsapp'}), 'WhatsApp'),
+          el('button', {className:'burger', onClick: () => setMenuOpen(true), 'aria-label':'Ouvrir le menu'}, el('span'), el('span'), el('span'))
         )
       )
     ),
 
-    React.createElement('section', {className:'process', id:'sd-process'},
-      React.createElement('div', {className:'wrap'},
-        React.createElement('span', {className:'label-caps'}, 'Savoir-faire'),
-        React.createElement('h2', {style:{fontSize:'27px', marginTop:'8px'}}, 'Le soin apporté à chaque pièce'),
-        React.createElement('div', {className:'process-grid'},
-          [['I','Sélection','Des matériaux nobles et durables, choisis avec exigence.'],
-           ['II','Fabrication','Chaque meuble est fabriqué à l\u2019atelier, avec un vrai souci du détail.'],
-           ['III','Finition','Des finitions soignées, à la main, pour un rendu raffiné.'],
-           ['IV','Livraison','Livraison et installation chez vous.']].map(([n,t,d]) =>
-            React.createElement('div', {className:'step', key:n},
-              React.createElement('span', {className:'num'}, n),
-              React.createElement('h3', null, t),
-              React.createElement('p', null, d)
-            )
-          )
+    el('section', {className:'hero'},
+      el('div', {className:'hero-mark-watermark'}, el(Mark, {size: 260})),
+      el('div', {className:'wrap hero-inner'},
+        el(Mark, {size:52, className:'hero-mark-small'}),
+        el('div', {className:'eyebrow'},
+          el('span', {className:'dash'}),
+          el('span', {className:'label-caps on-dark'}, "Mobilier d'exception"),
+          el('span', {className:'dash'})
+        ),
+        el('h1', null, 'Un mobilier qui ', el('em', null, 'élève'), ' chaque intérieur.'),
+        el('p', {className:'sub'}, 'Serena Design crée des meubles raffinés pour la chambre, les tables, l’entrée et bien plus — réalisés avec des matériaux nobles pour sublimer votre intérieur.'),
+        el('div', {className:'hero-cta'},
+          el('button', {className:'btn on-dark', onClick: () => scrollToId('sd-catalogue')}, 'Découvrir la collection'),
+          el('a', Object.assign({className:'btn btn-ghost on-dark', href: waLink('un projet de mobilier')}, ext), el(Icon, {name:'whatsapp'}), 'Demander un devis')
+        ),
+        el('div', {className:'hero-gallery'},
+          el('figure', null, el('img', {src:'images/chambre.jpg', alt:'Coiffeuse avec miroir lumineux'}), el('figcaption', null, 'Chambre')),
+          el('figure', null, el('img', {src:'images/banc-signature.jpg', alt:'Banc en tissu bouclette', fetchpriority:'high'}), el('figcaption', null, 'Pièce signature')),
+          el('figure', null, el('img', {src:'images/entree.jpg', alt:'Meuble d’entrée suspendu'}), el('figcaption', null, 'Entrée'))
         )
       )
     ),
 
-    React.createElement('section', {className:'catalogue', id:'sd-catalogue'},
-      React.createElement('div', {className:'wrap'},
-        React.createElement('div', {className:'cat-head'},
-          React.createElement('div', null,
-            React.createElement('span', {className:'label-caps'}, 'Collection'),
-            React.createElement('h2', {style:{fontSize:'29px', marginTop:'6px'}}, 'Catalogue')
+    el('section', {className:'promise', 'aria-label':'Nos engagements'},
+      el('div', {className:'wrap promise-grid'},
+        PROMISES.map(([ic, t, s]) => el('div', {key:t, className:'promise-item'},
+          el(Icon, {name: ic}),
+          el('div', null, el('strong', null, t), el('span', null, s))
+        ))
+      )
+    ),
+
+    el('section', {className:'collections', id:'sd-collections'},
+      el('div', {className:'wrap'},
+        el('div', {className:'sec-head reveal'},
+          el('div', null,
+            el('span', {className:'label-caps'}, 'Nos collections'),
+            el('h2', null, 'Une pièce pour ', el('em', null, 'chaque'), ' espace')
           ),
-          React.createElement('div', {className:'filters'},
-            ['Tous', ...CATEGORIES].map(c => React.createElement('button', {
-              key:c, className: filter===c ? 'active' : '', onClick: () => setFilter(c)
-            }, c))
-          )
+          el('p', {className:'lead'}, 'De la chambre à l’entrée, découvrez nos créations par univers.')
         ),
-        !loaded ? React.createElement('p', {className:'label-caps'}, 'Chargement...') :
-        filtered.length === 0 ? React.createElement('div', {className:'empty-state'},
-          React.createElement('span', {className:'label-caps'}, 'Catalogue vide'),
-          React.createElement('p', null, 'Aucun article dans cette catégorie pour le moment. Contactez-nous sur WhatsApp pour en savoir plus.')
-        ) : React.createElement('div', {className:'grid'},
-          filtered.map((p,i) => React.createElement(ProductCard, { key:p.id, product:p, isAdmin:false, index:i, onOpen: setOpenProduct }))
+        el('div', {className:'coll-grid reveal'},
+          COLLECTIONS.map(c => {
+            const n = countFor(c.cat);
+            return el('button', {key:c.cat, className:'coll', onClick: () => showCategory(c.cat)},
+              el('img', {src: c.img, alt: c.title, loading:'lazy'}),
+              el('span', {className:'coll-txt'},
+                el('span', {className:'label-caps'}, n ? n + (n > 1 ? ' articles' : ' article') : 'Collection'),
+                el('strong', null, c.title),
+                el('small', null, 'Découvrir →')
+              )
+            );
+          })
         )
       )
     ),
 
-    React.createElement('section', {className:'about', id:'sd-about'},
-      React.createElement('div', {className:'wrap about-grid'},
-        React.createElement('div', null,
-          React.createElement('span', {className:'label-caps'}, 'À propos'),
-          React.createElement('h2', null, 'Le savoir-faire Serena Design'),
-          React.createElement('p', null, "Serena Design conçoit et fabrique des meubles raffinés pour chaque intérieur : chambres, tables, poufs et chaises, meubles d'entrée. Chaque pièce est réalisée avec des matériaux nobles et un souci constant du détail.")
+    el('section', {className:'catalogue', id:'sd-catalogue'},
+      el('div', {className:'wrap'},
+        el('div', {className:'sec-head'},
+          el('div', null,
+            el('span', {className:'label-caps'}, 'Catalogue'),
+            el('h2', null, 'Notre ', el('em', null, 'sélection'))
+          ),
+          el('p', {className:'lead'}, 'Cliquez sur un article pour voir toutes ses photos, puis commandez directement sur WhatsApp.')
         ),
-        React.createElement('div', null,
-          React.createElement('span', {className:'label-caps'}, 'Contact'),
-          React.createElement('div', {className:'contact-list'},
-            React.createElement('a', {href: waLink('votre maison'), target:'_blank', rel:'noopener noreferrer'}, '↳ WhatsApp'),
-            React.createElement('a', {href: INSTAGRAM_URL, target:'_blank', rel:'noopener noreferrer'}, '↳ Instagram'),
-            React.createElement('a', {href: FACEBOOK_URL, target:'_blank', rel:'noopener noreferrer'}, '↳ Facebook')
+        el('div', {className:'cat-tools'},
+          el('div', {className:'filters', role:'tablist', 'aria-label':'Catégories'},
+            ['Tous', ...CATEGORIES].map(c => el('button', {
+              key:c, role:'tab', 'aria-selected': filter === c, className: filter === c ? 'active' : '', onClick: () => setFilter(c)
+            }, c, loaded ? el('span', {className:'n'}, countFor(c)) : null))
+          ),
+          el('label', {className:'search'},
+            el(Icon, {name:'search'}),
+            el('input', {type:'search', placeholder:'Rechercher un meuble…', value: query, 'aria-label':'Rechercher un meuble', onChange: (e) => setQuery(e.target.value)}),
+            query ? el('button', {className:'clear', onClick: () => setQuery(''), 'aria-label':'Effacer la recherche'}, '×') : null
+          )
+        ),
+        !loaded ? el(SkeletonGrid) :
+        filtered.length === 0 ? el('div', {className:'empty-state'},
+          el('span', {className:'label-caps'}, q ? 'Aucun résultat' : 'Bientôt disponible'),
+          el('p', null, q
+            ? 'Aucun article ne correspond à « ' + query.trim() + ' ». Écrivez-nous, nous avons peut-être ce que vous cherchez.'
+            : 'Aucun article dans cette catégorie pour le moment. Contactez-nous sur WhatsApp pour en savoir plus.'),
+          el('a', Object.assign({className:'btn', href: waLink(q ? query.trim() : (filter === 'Tous' ? 'votre catalogue' : filter))}, ext), el(Icon, {name:'whatsapp'}), 'Nous écrire')
+        ) : el('div', {className:'grid'},
+          filtered.map((p, i) => el(ProductCard, { key:p.id, product:p, isAdmin:false, index:i, onOpen: setOpenProduct }))
+        )
+      )
+    ),
+
+    el('section', {className:'process', id:'sd-process'},
+      el('div', {className:'wrap process-layout'},
+        el('div', {className:'process-photo reveal'},
+          el('img', {src:'images/salon.jpg', alt:'Banc Serena Design dans un salon', loading:'lazy'}),
+          el('div', {className:'stamp'}, el('span', {className:'label-caps on-dark'}, 'L’atelier'), el('strong', null, 'Chaque détail compte.'))
+        ),
+        el('div', {className:'reveal'},
+          el('span', {className:'label-caps'}, 'Savoir-faire'),
+          el('h2', null, 'Le soin apporté à ', el('em', null, 'chaque'), ' pièce'),
+          el('div', {className:'process-grid'},
+            STEPS.map(([n, t, d]) => el('div', {className:'step', key:n},
+              el('span', {className:'num'}, n),
+              el('h3', null, t),
+              el('p', null, d)
+            ))
           )
         )
       )
     ),
 
-    React.createElement('footer', {className:'site-foot'},
-      React.createElement('div', {className:'wrap foot-row'},
-        React.createElement('div', {className:'foot-brand'},
-          React.createElement(Mark, {size:20}),
-          React.createElement('span', null, '© ' + new Date().getFullYear() + ' Serena Design')
-        ),
-        React.createElement('button', {className:'admin-link', onClick: () => setView('login')}, 'Admin')
+    el('section', {className:'cta-band'},
+      el('div', {className:'wm'}, el(Mark, {size: 200})),
+      el('div', {className:'wrap reveal'},
+        el('div', {className:'eyebrow', style:{justifyContent:'center'}}, el('span', {className:'dash'}), el('span', {className:'label-caps on-dark'}, 'Votre projet'), el('span', {className:'dash'})),
+        el('h2', null, 'Un meuble en tête ? ', el('em', null, 'Parlons-en.')),
+        el('p', null, 'Envoyez-nous un message sur WhatsApp : nous vous conseillons et vous envoyons un devis.'),
+        el('div', {className:'hero-cta'},
+          el('a', Object.assign({className:'btn on-dark', href: waLink('un projet de mobilier')}, ext), el(Icon, {name:'whatsapp'}), 'Demander un devis'),
+          el('button', {className:'btn btn-ghost on-dark', onClick: () => scrollToId('sd-catalogue')}, 'Voir le catalogue')
+        )
       )
-    )
+    ),
+
+    el('section', {className:'about', id:'sd-about'},
+      el('div', {className:'wrap about-grid'},
+        el('div', {className:'reveal'},
+          el('span', {className:'label-caps'}, 'À propos'),
+          el('h2', null, 'Le savoir-faire ', el('em', null, 'Serena Design')),
+          el('p', null, "Serena Design conçoit et fabrique des meubles raffinés pour chaque intérieur : chambres, tables, poufs et chaises, meubles d'entrée. Chaque pièce est réalisée avec des matériaux nobles et un souci constant du détail."),
+          el('p', null, 'Du choix des matériaux à l’installation chez vous, nous accompagnons chaque projet avec la même exigence.')
+        ),
+        el('div', {className:'contact-card reveal'},
+          el('span', {className:'label-caps'}, 'Contact'),
+          el('h3', null, 'Restons en contact'),
+          el('div', {className:'contact-list'},
+            el('a', Object.assign({href: waLink('votre maison')}, ext), el('span', {className:'ic'}, el(Icon, {name:'whatsapp'}), 'WhatsApp'), el('span', {className:'arr'}, '→')),
+            el('a', Object.assign({href: INSTAGRAM_URL}, ext), el('span', {className:'ic'}, el(Icon, {name:'instagram'}), 'Instagram'), el('span', {className:'arr'}, '→')),
+            el('a', Object.assign({href: FACEBOOK_URL}, ext), el('span', {className:'ic'}, el(Icon, {name:'facebook'}), 'Facebook'), el('span', {className:'arr'}, '→'))
+          )
+        )
+      )
+    ),
+
+    el('footer', {className:'site-foot'},
+      el('div', {className:'wrap'},
+        el('div', {className:'foot-grid'},
+          el('div', null,
+            el('div', {className:'foot-logo'}, el(Mark, {size:30}), el('span', null, 'Serena ', el('em', null, 'Design'))),
+            el('p', null, 'Des meubles raffinés, fabriqués avec des matériaux nobles pour sublimer votre intérieur.')
+          ),
+          el('div', {className:'foot-col'},
+            el('span', {className:'label-caps on-dark'}, 'Collections'),
+            CATEGORIES.map(c => el('button', {key:c, onClick: () => showCategory(c)}, c))
+          ),
+          el('div', {className:'foot-col'},
+            el('span', {className:'label-caps on-dark'}, 'Suivez-nous'),
+            el('a', Object.assign({href: waLink('votre maison')}, ext), 'WhatsApp'),
+            el('a', Object.assign({href: INSTAGRAM_URL}, ext), 'Instagram'),
+            el('a', Object.assign({href: FACEBOOK_URL}, ext), 'Facebook')
+          )
+        ),
+        el('div', {className:'foot-row'},
+          el('span', null, '© ' + new Date().getFullYear() + ' Serena Design · Tous droits réservés'),
+          el('button', {className:'admin-link', onClick: () => setView('login')}, 'Admin')
+        )
+      )
+    ),
+
+    el('a', Object.assign({className:'wa-float', href: waLink('votre maison'), 'aria-label':'Nous écrire sur WhatsApp'}, ext), el(Icon, {name:'whatsapp'}))
   );
 }
 
 ReactDOM.createRoot(document.getElementById('app-root')).render(React.createElement(Site));
 </script>
+</body>
+</html>
